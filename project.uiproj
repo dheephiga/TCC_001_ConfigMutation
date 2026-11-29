@@ -1,0 +1,6 @@
+{
+  "Name": "TCC_001",
+  "ProjectType": "Process",
+  "Description": "Issue 1 of substack publication TryCatchConquer",
+  "MainFile": "Main.xaml"
+}
