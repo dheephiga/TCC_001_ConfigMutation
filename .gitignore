@@ -2,3 +2,9 @@
 .settings/ 
 .screenshots/ 
 .entities/
+.local/ 
+.project/ 
+.settings/ 
+.tmh/ 
+AGENTS.md 
+CLAUDE.md
