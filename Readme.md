@@ -10,8 +10,8 @@ This project shows how modifying a `Dictionary` passed as an **`In`** argument i
 ## What's Inside
 
 * **`Main.xaml`** — Loops through three vendors (`Domestic`, `International`, `Domestic`), passes `Config` as an `In` argument, and logs `Config("TaxCode")` after the loop.
-* **`ProcessInvoice_Broken.xaml`** — Uses `Dictionary(Of String, Object)` for `in_Config` and overwrites `in_Config("TaxCode") = "EXPORT"` inside an `If` block, accidentally mutating `Main.xaml` for all subsequent invoices.
-* **`ProcessInvoice_Fixed.xaml`** — Locks `in_Config` as `IReadOnlyDictionary(Of String, Object)` and uses a local `taxCode` variable for the international vendor override.
+* **`processInvoice_Broken.xaml`** — Uses `Dictionary(Of String, Object)` for `in_Config` and overwrites `in_Config("TaxCode") = "EXPORT"` inside an `If` block, accidentally mutating `Main.xaml` for all subsequent invoices.
+* **`processInvoice_Fixed.xaml`** — Locks `in_Config` as `IReadOnlyDictionary(Of String, Object)` and uses a local `taxCode` variable for the international vendor override.
 
 ---
 
@@ -19,7 +19,7 @@ This project shows how modifying a `Dictionary` passed as an **`In`** argument i
 
 ### 1. See the Bug
 1. Open `project.json` in **UiPath Studio** (Windows / VB).
-2. Open `Main.xaml` and make sure **Invoke Workflow File** points to `ProcessInvoice_Broken.xaml`.
+2. Open `Main.xaml` and make sure **Invoke Workflow File** points to `processInvoice_Broken.xaml`.
 3. Hit **Run** and check the Output Panel:
 
 ```text
@@ -32,8 +32,8 @@ After Loop - Main.xaml Config TaxCode is now: EXPORT
 
 ### 2. See the Fix
 
-* **Fix 1 (Read-Only + Local Variable):** Point **Invoke Workflow File** in `Main.xaml` to `ProcessInvoice_Fixed.xaml` and hit **Run**.
-* **Fix 2 (Clone on Invoke):** Keep `ProcessInvoice_Broken.xaml`, open **Import Arguments**, and pass `New Dictionary(Of String, Object)(Config)` into `in_Config`.
+* **Fix 1 (Read-Only + Local Variable):** Point **Invoke Workflow File** in `Main.xaml` to `processInvoice_Fixed.xaml` and hit **Run**.
+* **Fix 2 (Clone on Invoke):** Keep `processInvoice_Broken.xaml`, open **Import Arguments**, and pass `New Dictionary(Of String, Object)(Config)` into `in_Config`.
 
 Expected Output after either fix:
 
